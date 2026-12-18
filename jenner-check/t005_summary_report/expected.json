@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-18T05:32:50.929840Z",
+  "_captured_run_id": "r_66307bd7da2144b7b83d744fd7549a66",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set MYLIB.FIRM has 13 observations and 6 variables.",
+    "NOTE: There were 13 observations read from the data set MYLIB.FIRM."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

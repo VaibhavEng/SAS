@@ -1,0 +1,32 @@
+                                                   The Jenner System               05:32 Friday, December 18, 2026     1
+
+     eid  name      dept           sal
+--------------------------------------
+       3  Rox       IT           55000
+                                                   The Jenner System               05:32 Friday, December 18, 2026     2
+
+
+--------
+   55000
+                                                   The Jenner System               05:32 Friday, December 18, 2026     3
+
+     eid  name      dept           sal
+--------------------------------------
+       3  Rox       IT           55000
+                                                   The Jenner System               05:32 Friday, December 18, 2026     4
+
+     eid  name      dept           sal
+--------------------------------------
+       1  Harry     IT           50000
+       5  Pooja     HR           50000
+                                                   The Jenner System               05:32 Friday, December 18, 2026     5
+
+
+--------
+   50000
+                                                   The Jenner System               05:32 Friday, December 18, 2026     6
+
+     eid  name      dept           sal
+--------------------------------------
+       1  Harry     IT           50000
+       5  Pooja     HR           50000

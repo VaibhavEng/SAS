@@ -1,0 +1,101 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* point the mylib libref used by the script at the working folder */
+4          libname mylib ".";
+NOTE: Libref MYLIB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_14f7dd1432864cd29565385d5739ccb0
+5
+6          data mylib.emp2;
+7          input eid name$ city$;
+8          datalines;
+14         ;
+15         run;
+
+NOTE: The data set MYLIB.EMP2 has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+16
+17
+18
+19         data mylib.dept;
+20         input eid deptname$ loc$;
+21         datalines;
+27         ;
+28         run;
+
+NOTE: The data set MYLIB.DEPT has 5 observations and 3 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+29
+30
+31         /*
+32         Join = cartesian product + condition;
+33         */
+34
+35
+36         /*
+37         CROSS JOIN
+38         syntax:
+39         select columnlist form table JOIN NAME table2;
+40
+41         */
+42
+43         proc sql;
+44         select * from mylib.emp2 cross join mylib.dept;
+NOTE: The execution of this query involves performing one or more Cartesian product joins that can not be optimized.
+45         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.02 seconds
+      
+
+46
+47
+48
+49         proc sql;
+50         select * from mylib.emp2 inner join mylib.dept on(emp2.eid=dept.eid);
+51         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+52
+53         proc sql;
+54         select * from mylib.emp2 inner join mylib.dept on(emp2.eid=dept.eid and emp2.city=dept.loc);
+55         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+56
+57
+58         /*Left join*/
+59
+60         proc sql;
+61         select * from mylib.emp2 left join mylib.dept on(emp2.eid=dept.eid);
+62         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+
+63
+64
+65         proc sql;
+66         select * from mylib.emp2 Right join  mylib.dept on(emp2.eid=dept.eid);
+67         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.02 seconds
+      cpu time            0.02 seconds
+      
+

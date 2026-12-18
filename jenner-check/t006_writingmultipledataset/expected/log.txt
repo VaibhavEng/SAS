@@ -1,0 +1,57 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* point the mylib libref used by the script at the working folder */
+4          libname mylib ".";
+NOTE: Libref MYLIB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_5657c61a399647b5a3fd6be3c9d3ead6
+5
+6          /*
+7          Writing to multiple dataset
+8
+9          */
+10
+11         data mylib.employee;
+12         input eid name$ gender$ sal;
+13         datalines;
+21         ;
+22         run;
+
+NOTE: The data set MYLIB.EMPLOYEE has 7 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23
+24         /*dividing obervation*/
+25         data mylib.maleemp mylib.femaleemp;
+26         set mylib.employee;
+27         if gender="Male" Then output mylib.maleemp;
+28         if gender="Female" then output mylib.femaleemp;
+29         run;
+
+NOTE: There were 7 observations read from the data set MYLIB.EMPLOYEE.
+NOTE: The data set MYLIB.MALEEMP has 4 observations and 4 variables.
+NOTE: The data set MYLIB.FEMALEEMP has 3 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+30
+31
+32         /*Dividing Columns*/
+33         data A(Keep=name gender) B(Keep=eid sal);
+34         set mylib.employee;
+35         run;
+
+NOTE: There were 7 observations read from the data set MYLIB.EMPLOYEE.
+NOTE: The data set WORK.A has 7 observations and 2 variables.
+NOTE: The data set WORK.B has 7 observations and 2 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t005_summary_report",
+  "source_file": "Summary report.sas",
+  "source_blob_sha": "a82331da1ed07b9453fc00b21d7bc70d56b8b83e",
+  "source_commit": "7a2bdfcda802234ff4e1072054d9fde757279987",
+  "notes": "Script copied unmodified; autoexec assigns the mylib libref to the working folder and caps rows."
+}

@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_join",
+  "source_file": "JOIN.sas",
+  "source_blob_sha": "d11dbf5abd4b6db75ecbcb528672c4caeec45f90",
+  "source_commit": "7a2bdfcda802234ff4e1072054d9fde757279987",
+  "notes": "Script copied unmodified; autoexec assigns the mylib libref to the working folder and caps rows."
+}
