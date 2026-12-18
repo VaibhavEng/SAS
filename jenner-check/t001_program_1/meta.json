@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_program_1",
+  "source_file": "Program 1.sas",
+  "source_blob_sha": "988065a5f0d2109ad9c0672f466170f9f633e73d",
+  "source_commit": "7a2bdfcda802234ff4e1072054d9fde757279987",
+  "notes": "Script copied unmodified; autoexec assigns the mylib libref to the working folder and caps rows."
+}

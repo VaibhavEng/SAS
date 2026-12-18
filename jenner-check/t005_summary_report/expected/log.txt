@@ -1,0 +1,193 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* point the mylib libref used by the script at the working folder */
+4          libname mylib ".";
+NOTE: Libref MYLIB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_66307bd7da2144b7b83d744fd7549a66
+5
+6          /*Summary report we use proc report procedure*/
+7
+8          /*
+9          D-Developer , AD-Assistant Developer
+10         ntask: Number of Task Assigned.
+11         ctask: Number of Task Completed.
+12         */
+13
+14         data mylib.firm;
+15         input name$  post$  region$ ntask ctask gender$;
+16         datalines;
+30         ;
+31         run;
+
+NOTE: The data set MYLIB.FIRM has 13 observations and 6 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+32
+33
+34         proc print data=mylib.firm;
+35         run;
+
+NOTE: There were 13 observations read from the data set MYLIB.FIRM.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+36
+37
+38         proc report data=mylib.firm;
+39         run;
+
+NOTE: There were 13 observations read from the data set MYLIB.FIRM.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+40
+41         /*sepcific col*/
+42         proc report data=mylib.firm;
+43         column name post ntask;
+44         run;
+
+NOTE: There were 13 observations read from the data set MYLIB.FIRM.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+45
+46         /*string column*/
+47         proc report data=mylib.firm;
+48         column name post region gender;
+49         run;
+
+NOTE: There were 13 observations read from the data set MYLIB.FIRM.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+50
+51         /* only for numeric */
+52         proc report data=mylib.firm;
+53         column ntask ctask;
+54         run;
+
+NOTE: There were 13 observations read from the data set MYLIB.FIRM.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55
+56         /* deifine - group and across */
+57
+58         proc report data=mylib.firm;
+59         column region name post ntask ctask gender;
+60         define region/group;
+61         run;
+NOTE: Groups are not created because the usage of name is DISPLAY. To avoid this note, change all GROUP variables to ORDER variables.
+
+NOTE: There were 13 observations read from the data set MYLIB.FIRM.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+62
+63
+64         proc report data=mylib.firm;
+65         column gender name post ntask ctask region;
+66         define gender/group;
+67         run;
+NOTE: Groups are not created because the usage of name is DISPLAY. To avoid this note, change all GROUP variables to ORDER variables.
+
+NOTE: There were 13 observations read from the data set MYLIB.FIRM.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+68
+69
+70         proc report data=mylib.firm;
+71         column post name  ntask ctask region;
+72         define post/group;
+73         run;
+NOTE: Groups are not created because the usage of name is DISPLAY. To avoid this note, change all GROUP variables to ORDER variables.
+
+NOTE: There were 13 observations read from the data set MYLIB.FIRM.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+74
+75
+76
+77         proc report data=mylib.firm;
+78         column region post gender ntask ctask name;
+79         define region/Group;
+80         define post/group;
+81         define gender/group;
+82         run;
+NOTE: Groups are not created because the usage of name is DISPLAY. To avoid this note, change all GROUP variables to ORDER variables.
+
+NOTE: There were 13 observations read from the data set MYLIB.FIRM.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+83
+84
+85
+86
+87
+88         /* Across option */
+89
+90         /*
+91
+92                                  post
+93                        AD                  D
+94            region
+95            East
+96            West
+97
+98
+99         */
+100
+101        proc report data=mylib.firm;
+102        column region post;
+103        define region/Group;
+104        define post/across;
+105        run;
+
+NOTE: There were 13 observations read from the data set MYLIB.FIRM.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+106
+107
+108
+109        proc report data=mylib.firm;
+110        column region post, (ntask ctask);
+111        define region/group;
+112        define post/across;
+113
+114        run;
+
+NOTE: There were 13 observations read from the data set MYLIB.FIRM.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

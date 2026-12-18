@@ -1,0 +1,9 @@
+                                                   The Jenner System               05:32 Friday, December 18, 2026     1
+
+                                             Obs    id    name        per
+
+                                              1      1    vaibhav    98.50
+                                              2      2    mac        99.50
+                                              3      3    rox        78.54
+                                              4      4    shree      93.33
+

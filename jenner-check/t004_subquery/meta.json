@@ -1,0 +1,7 @@
+{
+  "bundle": "t004_subquery",
+  "source_file": "SUBQUERY.sas",
+  "source_blob_sha": "0d107e93136e2bb09e2e4bba679a3a7fb25430a9",
+  "source_commit": "7a2bdfcda802234ff4e1072054d9fde757279987",
+  "notes": "Script copied unmodified; autoexec assigns the mylib libref to the working folder and caps rows."
+}

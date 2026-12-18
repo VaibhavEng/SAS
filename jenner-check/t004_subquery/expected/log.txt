@@ -1,0 +1,93 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3          /* point the mylib libref used by the script at the working folder */
+4          libname mylib ".";
+NOTE: Libref MYLIB was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_76f95d765bed4befb3479e309180530e
+5
+6          /*sub-queries: Query inside a query.
+7            Outer-query(inner-query);
+8
+9            First inner-query isexecuted and the result of
+10           the inner query given to the outer query
+11         */
+12
+13         data mylib.salary;
+14         input eid name$ dept$ sal;
+15         datalines;
+21         ;
+22         run;
+
+NOTE: The data set MYLIB.SALARY has 5 observations and 4 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+23
+24         /* write the query to find the employee taking highest sal*/
+25
+26         proc sql;
+27         select * from mylib.salary where sal=55000;
+28         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+29
+30         proc sql;
+31         select max(sal) from mylib.salary;
+32         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+33
+34
+35         proc sql;
+36         select * from mylib.salary where sal=(select max(sal) from mylib.salary);
+37         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+38
+39
+40
+41         /* write a query to find the second largest salary in the salary table*/
+42
+43         proc sql;
+44         select * from mylib.salary where sal=50000;
+45         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+46
+47
+48         /* find the salaries other than highest salary*/
+49
+50         proc sql;
+51         select max(sal) from mylib.salary where sal~=(select max(sal) from mylib.salary);
+52         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+
+53
+54
+55         proc sql;
+56         select * from mylib.salary where sal=(select max(sal) from mylib.salary where sal~=(select max(sal) from mylib.salary));
+57         quit;
+NOTE: PROCEDURE SQL used (Total process time):
+      real time           0.01 seconds
+      cpu time            0.01 seconds
+      
+

@@ -1,0 +1,7 @@
+{
+  "bundle": "t007_merge",
+  "source_file": "Merge.sas",
+  "source_blob_sha": "3a668e74fa05d30d5c7c6bc2abbfdee8bb501865",
+  "source_commit": "7a2bdfcda802234ff4e1072054d9fde757279987",
+  "notes": "Script copied unmodified; autoexec assigns the mylib libref to the working folder and caps rows."
+}

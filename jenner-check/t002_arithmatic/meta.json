@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_arithmatic",
+  "source_file": "Arithmatic.sas",
+  "source_blob_sha": "eb29ebbc5b4b0d5cc2832db0c2c3481c85d6a48b",
+  "source_commit": "7a2bdfcda802234ff4e1072054d9fde757279987",
+  "notes": "Script copied unmodified; autoexec assigns the mylib libref to the working folder and caps rows."
+}

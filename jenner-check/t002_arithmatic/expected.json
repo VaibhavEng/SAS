@@ -1,0 +1,18 @@
+{
+  "_captured_at": "2026-12-18T05:32:45.575518Z",
+  "_captured_run_id": "r_1272325e131547c3946345768c0a551e",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set MYLIB.ARITH has 3 observations and 7 variables.",
+    "NOTE: There were 3 observations read from the data set MYLIB.ARITH."
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
